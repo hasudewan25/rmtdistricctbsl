@@ -1,0 +1,10 @@
+const CART_KEY = "bazarbd_cart_v1";
+function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return []}}
+function saveCart(cart){localStorage.setItem(CART_KEY,JSON.stringify(cart));updateCartCount()}
+function addToCart(id){const cart=getCart();const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});saveCart(cart);alert("পণ্যটি কার্টে যোগ হয়েছে।")}
+function updateCartCount(){const count=getCart().reduce((sum,item)=>sum+item.qty,0);const el=document.getElementById("cartCount");if(el)el.textContent=count}
+function cartTotal(){return getCart().reduce((sum,item)=>{const p=PRODUCTS.find(x=>x.id===item.id);return sum+(p?p.price*item.qty:0)},0)}
+function changeQty(id,delta){const cart=getCart();const item=cart.find(x=>x.id===id);if(item)item.qty+=delta;saveCart(cart.filter(x=>x.qty>0));renderCart()}
+function removeFromCart(id){saveCart(getCart().filter(x=>x.id!==id));renderCart()}
+function renderCart(){const list=document.getElementById("cartItems");if(!list)return;const cart=getCart();if(!cart.length){list.innerHTML='<p class="empty-state">আপনার কার্ট এখন খালি। <a href="../index.html">কেনাকাটা শুরু করুন</a></p>';document.getElementById("cartTotal").textContent="৳০";return}
+list.innerHTML=cart.map(item=>{const p=PRODUCTS.find(x=>x.id===item.id);if(!p)return "";return `<div class="cart-row"><div><b>${p.emoji} ${p.name}</b><div class="muted">৳${p.price.toLocaleString("en-US")} × ${item.qty}</div></div><div class="qty-controls"><button onclick="changeQty(${p.id},-1)">−</button><b>${item.qty}</b><button onclick="changeQty(${p.id},1)">+</button></div><div class="row-price">৳${(p.price*item.qty).toLocaleString("en-US")} <button class="remove-btn" onclick="removeFromCart(${p.id})">বাদ দিন</button></div></div>`}).join("");document.getElementById("cartTotal").textContent="৳"+cartTotal().toLocaleString("en-US")}' 

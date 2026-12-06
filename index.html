@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BazarBD — আপনার অনলাইন কেনাকাটার নির্ভরযোগ্য ঠিকানা">
+  <title>BazarBD | অনলাইন শপিং</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="top-strip">সারা বাংলাদেশে অনলাইন শপিং · সহজ কেনাকাটা, নিশ্চিন্তে</div>
+  <header class="site-header">
+    <div class="header-main wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">B</span><span>Bazar<span class="brand-accent">BD</span></span></a>
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="আপনি কী খুঁজছেন?" aria-label="পণ্য খুঁজুন">
+        <button type="submit">খুঁজুন</button>
+      </form>
+      <nav class="header-actions">
+        <a href="pages/login.html" class="account-link"><span>♙</span><span>অ্যাকাউন্ট</span></a>
+        <a href="pages/cart.html" class="cart-link"><span class="cart-icon">🛒</span><span>কার্ট</span><b id="cartCount">0</b></a>
+      </nav>
+    </div>
+    <div class="nav-row"><div class="wrap nav-inner">
+      <a href="#categories">☰ সব ক্যাটাগরি</a><a href="#deals">আজকের অফার</a><a href="#products">জনপ্রিয় পণ্য</a><a href="#why-us">কেন BazarBD?</a>
+    </div></div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">BazarBD-তে স্বাগতম</span>
+        <h1>পছন্দের সবকিছু<br><em>এক জায়গায়</em></h1>
+        <p>দৈনন্দিন প্রয়োজন থেকে পছন্দের গ্যাজেট—কেনাকাটা হোক আরও সহজ।</p>
+        <a class="primary-btn" href="#products">এখনই কেনাকাটা করুন <span>→</span></a>
+        <div class="hero-points"><span>✓ সহজ অর্ডার</span><span>✓ পছন্দের পণ্য</span><span>✓ দেশজুড়ে ডেলিভারি</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-bag">🛍️</div><div class="floating-card card-one">✨ দারুণ সব অফার</div><div class="floating-card card-two">📦 আপনার দোরগোড়ায়</div>
+        <div class="hero-sticker">SHOP<br><b>SMART</b></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="categories">
+      <div class="section-heading"><div><span class="eyebrow">আপনার পছন্দ বেছে নিন</span><h2>জনপ্রিয় ক্যাটাগরি</h2></div><span class="muted">ক্যাটাগরি অনুযায়ী খুঁজুন</span></div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card active" data-category="সব"><span>🛍️</span><b>সব পণ্য</b></button>
+        <button class="category-card" data-category="ইলেকট্রনিক্স"><span>🎧</span><b>ইলেকট্রনিক্স</b></button>
+        <button class="category-card" data-category="ফ্যাশন"><span>👕</span><b>ফ্যাশন</b></button>
+        <button class="category-card" data-category="হোম & লিভিং"><span>🏠</span><b>হোম & লিভিং</b></button>
+        <button class="category-card" data-category="লাইফস্টাইল"><span>⌚</span><b>লাইফস্টাইল</b></button>
+        <button class="category-card" data-category="বিউটি"><span>🧴</span><b>বিউটি</b></button>
+      </div>
+    </section>
+
+    <section class="deal-band wrap" id="deals">
+      <div><span class="eyebrow light">সীমিত সময়ের জন্য</span><h2>পছন্দের পণ্যে দারুণ সাশ্রয়!</h2><p>আপনার প্রয়োজনীয় পণ্য খুঁজে নিন আজই।</p></div>
+      <a href="#products" class="deal-btn">অফার দেখুন →</a>
+      <div class="deal-decoration">%</div>
+    </section>
+
+    <section class="wrap section" id="products">
+      <div class="section-heading product-heading"><div><span class="eyebrow">আপনার জন্য বাছাই করা</span><h2 id="productHeading">জনপ্রিয় পণ্য</h2></div>
+        <select id="sortSelect" aria-label="পণ্য সাজান"><option value="default">ডিফল্ট সাজানো</option><option value="low">দাম: কম থেকে বেশি</option><option value="high">দাম: বেশি থেকে কম</option></select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>দুঃখিত, কোনো পণ্য পাওয়া যায়নি। অন্য কিছু খুঁজে দেখুন।</p>
+    </section>
+
+    <section class="wrap benefits" id="why-us">
+      <div><span>🚚</span><b>সহজ ডেলিভারি</b><small>আপনার ঠিকানায় পণ্য পৌঁছে দেওয়ার পরিকল্পনা</small></div>
+      <div><span>🔒</span><b>নিরাপদ কেনাকাটা</b><small>সহজ ও পরিষ্কার অর্ডার প্রক্রিয়া</small></div>
+      <div><span>💬</span><b>কাস্টমার সাপোর্ট</b><small>প্রয়োজনে সহায়তার ব্যবস্থা</small></div>
+      <div><span>💳</span><b>সুবিধাজনক পেমেন্ট</b><small>পেমেন্ট অপশন পরে যুক্ত করা যাবে</small></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">B</span><span>Bazar<span class="brand-accent">BD</span></span></a><p>আপনার অনলাইন কেনাকাটার নতুন ঠিকানা।</p><small>© 2026 BazarBD. সর্বস্বত্ব সংরক্ষিত।</small></div></footer>
+  <script src="js/products.js"></script><script src="js/cart.js"></script><script src="js/app.js"></script>
+</body>
+</html>
